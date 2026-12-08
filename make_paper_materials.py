@@ -56,24 +56,23 @@ save(fig, "Figure_1_technical_QC")
 
 matched = pd.read_csv(args.results / "matched_effects.csv.gz")
 concordance = pd.read_csv(args.results / "concordance.csv")
-fig, axes = plt.subplots(2, 2, figsize=(8.2, 6.5), sharex=True, sharey=True, layout="constrained")
+fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.9), sharex=True, sharey=True, layout="constrained")
 max_x = np.abs(matched.rna_log2_fc).max() * 1.05
 max_y = np.abs(matched.protein_log2_fc).max() * 1.05
 comparison_order = concordance.set_index(["rna_time", "cell_line"]).loc[
-    [(time, line) for time in ("24h", "6h") for line in ("SK-mel-5", "SK-mel-28")]
+    [("24h", line) for line in ("SK-mel-5", "SK-mel-28")]
 ].reset_index()
-for panel, ax, row in zip("ABCD", axes.flat, comparison_order.itertuples()):
+for panel, ax, row in zip("AB", axes, comparison_order.itertuples()):
     points = matched.loc[matched.cell_line.eq(row.cell_line) & matched.time.eq(row.rna_time)]
     assert len(points) == row.genes
     ax.axhline(0, color=".6", linewidth=.7)
     ax.axvline(0, color=".6", linewidth=.7)
     ax.scatter(points.rna_log2_fc, points.protein_log2_fc, s=4, color=blue, alpha=.27, rasterized=True)
-    time_label = "24 h matched" if row.rna_time == "24h" else "6 h RNA vs 24 h protein"
-    ax.set_title(f"{panel}  {row.cell_line} · {time_label}", loc="left", fontweight="bold")
+    ax.set_title(f"{panel}  {row.cell_line} · 24 h matched", loc="left", fontweight="bold")
     ax.text(.03, .97, f"ρ = {row.spearman_rho:.3f}\nn = {row.genes:,} genes",
             transform=ax.transAxes, va="top")
     ax.set(xlim=(-max_x, max_x), ylim=(-max_y, max_y))
-fig.supxlabel("RNA log₂ fold change (5 Gy / control)")
+fig.supxlabel("24 h RNA log₂ fold change (5 Gy / control)")
 fig.supylabel("24 h protein log₂ fold change (5 Gy / control)")
 save(fig, "Figure_2_RNA_protein_concordance")
 
@@ -150,7 +149,7 @@ fig, axes = plt.subplots(1, 2, figsize=(10.8, 5), layout="constrained",
                          gridspec_kw={"width_ratios": [1, 1.25]})
 ordered = [(row.cell_line, row.rna_time) for row in comparison_order.itertuples()]
 direction_plot = directions.reindex(ordered, fill_value=0)
-direction_plot.index = [f"{line} · {'24 h matched' if time == '24h' else '6 h RNA'}" for line, time in ordered]
+direction_plot.index = [f"{line} · 24 h matched" for line, _ in ordered]
 direction_plot.plot.barh(stacked=True, color=[blue, "#448C84", orange, "#D78C57"],
                          width=.64, ax=axes[0])
 axes[0].invert_yaxis()

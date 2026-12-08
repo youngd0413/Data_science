@@ -16,10 +16,10 @@ e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526
 
 | Check | Verified result |
 | --- | --- |
-| Cross-omics concordance | All four regenerated comparison rows agreed with the published concordance table |
-| Matched effects | 18,806 total gene-by-comparison rows, representing 4,634–4,768 matched genes per comparison |
+| Cross-omics concordance | Both matched 24 h comparison rows reproduced the previously published 24 h estimates |
+| Matched effects | 9,408 total matched 24 h gene-by-comparison rows (4,768 in SK-mel-5 and 4,640 in SK-mel-28) |
 | lncRNA rankings | All 4,088 regenerated ranking entries agreed with the published Excel sheet |
-| Direction classification | 287 gene-by-contrast entries passed the 1.5-fold threshold in both assays. Their sign totals agreed with the concordance summary |
+| Direction classification | 167 matched 24 h gene-by-contrast entries passed the 1.5-fold threshold in both assays. Their sign totals agreed with the concordance summary |
 | Annotated lncRNA–neighbor comparisons | Seven cell-line and time comparisons across three annotated pairs, with two protein estimates explicitly missing |
 | Candidate summary | 18 entries, with three ranked lncRNAs for each of six RNA contrasts |
 | Top-20 literature screen | Six groups of 20, 98 distinct candidates, 78 retained evidence records and 22 measured matched-time links |

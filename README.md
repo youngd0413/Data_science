@@ -18,7 +18,7 @@ Which irradiation-associated RNA changes appear in the proteome, and which non-c
 | SK-mel-28 | Control, 6 h after 5 Gy, 24 h after 5 Gy | Control and 24 h after 5 Gy |
 | A375 | Control, 6 h after 5 Gy, 24 h after 5 Gy | — |
 
-Each assay condition contains one biological sample measured three times for QuantSeq or four times for proteomics. The investigator confirmed that treated proteomics samples were collected 24 h after 5 Gy. The main analysis compares RNA and protein at 24 h. The RNA 6 h comparison uses the 24 h proteome as a cross-time reference.
+Each assay condition contains one biological sample measured three times for QuantSeq or four times for proteomics. The investigator confirmed that treated proteomics samples were collected 24 h after 5 Gy. RNA–protein correlation and direction counts use only matched 24 h comparisons. RNA-only lncRNA rankings include both time points.
 
 ## Pipeline
 
@@ -35,14 +35,12 @@ Each assay condition contains one biological sample measured three times for Qua
 
 | Cell line | RNA time (protein at 24 h) | Matched genes | Pearson r | Spearman ρ |
 | --- | ---: | ---: | ---: | ---: |
-| SK-mel-5 | 6 h | 4,764 | 0.067 | 0.074 |
 | SK-mel-5 | **24 h** | 4,768 | 0.122 | 0.140 |
-| SK-mel-28 | 6 h | 4,634 | −0.017 | −0.016 |
 | SK-mel-28 | **24 h** | 4,640 | <0.001 in magnitude | 0.012 |
 
-Figure 2 shows the primary 24 h matched comparisons in the top row and the cross-time comparisons in the bottom row.
+Figure 2 shows the matched 24 h comparisons for SK-mel-5 and SK-mel-28.
 
-![Four scatterplots comparing RNA and protein log2 fold changes in SK-mel-5 and SK-mel-28](paper/Figure_2_RNA_protein_concordance.png)
+![Two scatterplots comparing 24 h RNA and protein log2 fold changes in SK-mel-5 and SK-mel-28](paper/Figure_2_RNA_protein_concordance.png)
 
 ### Shared and opposing changes
 
@@ -98,4 +96,4 @@ The HGNC URL serves the current annotation table. For an exact annotation match,
 
 ## Limitations
 
-Technical measurements characterize within-sample variability. With one biological sample per condition, biological differential expression and population-level concordance significance cannot be assessed. The correlations and rankings describe the observed samples. The 6 h RNA comparison is cross-time. The 24 h literature links come from the source studies and do not establish regulation in these melanoma samples. Total protein abundance does not measure phosphorylation, binding or secretion. Read-level RNA and instrument-level mass spectrometry QC require additional source data.
+Technical measurements characterize within-sample variability. With one biological sample per condition, biological differential expression and population-level concordance significance cannot be assessed. The correlations and rankings describe the observed samples. Any 6 h rows in the candidate-level evidence tables are labeled as cross-time annotations and are excluded from correlation estimates. The 24 h literature links come from the source studies and do not establish regulation in these melanoma samples. Total protein abundance does not measure phosphorylation, binding or secretion. Read-level RNA and instrument-level mass spectrometry QC require additional source data.

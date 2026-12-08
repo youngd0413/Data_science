@@ -87,7 +87,7 @@ p["entrez_id"] = entrez(p["Entrez Gene ID"])
 protein = unique_genes(p.loc[p["Protein FDR Confidence: Combined"].eq("High")])
 protein_annotation = ["protein_row", "entrez_id", "Gene Symbol", "Accession"]
 rna_effects, protein_effects, matched, summaries, ranges = [], [], [], [], []
-fig, axes = plt.subplots(2, 2, figsize=(10, 9), layout="constrained")
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), layout="constrained")
 
 for line in ("SK-mel-5", "SK-mel-28", "A375"):
     protein_line = {"SK-mel-5": "Mel5", "SK-mel-28": "Mel28"}.get(line)
@@ -125,7 +125,7 @@ for line in ("SK-mel-5", "SK-mel-28", "A375"):
                                    - np.log2(c_counts / c_counts.sum() * 1e6 + .5),
         )
         rna_effects.append(r_effect)
-        if not protein_line:
+        if not protein_line or hour != "24h":
             continue
         pairs = unique_genes(r_effect).merge(p_effect.drop(columns="cell_line"), on="entrez_id",
                                               validate="one_to_one")
@@ -148,12 +148,11 @@ for line in ("SK-mel-5", "SK-mel-28", "A375"):
             other_y = omitted_effects.loc[pairs.entrez_id, omitted]
             ranges.append({"cell_line": line, "rna_time": hour, "omitted_column": omitted,
                            "spearman_rho": stats.spearmanr(x, other_y).statistic})
-        ax = axes[0 if hour == "24h" else 1, 0 if line == "SK-mel-5" else 1]
+        ax = axes[0 if line == "SK-mel-5" else 1]
         ax.scatter(x, y, s=7, alpha=.25, rasterized=True)
         ax.axhline(0, color=".6", lw=.7)
         ax.axvline(0, color=".6", lw=.7)
-        comparison = "24 h matched" if hour == "24h" else "6 h RNA vs 24 h protein"
-        ax.set(title=f"{line} · {comparison}\nρ={rho:.3f}, n={len(pairs):,}",
+        ax.set(title=f"{line} · 24 h matched\nρ={rho:.3f}, n={len(pairs):,}",
                xlabel="RNA log2 (5 Gy / control)", ylabel="Protein log2 (5 Gy / control)")
 fig.savefig(args.out / "concordance.pdf", dpi=300)
 for name, frames in [("rna_effects", rna_effects), ("protein_effects", protein_effects),

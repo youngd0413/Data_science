@@ -2,7 +2,7 @@
 
 ## Analysis units
 
-The RNA workbook contains three technical measurements per biological condition, and the proteomics workbook contains four. Each condition has one biological sample. RNA 6 h and 24 h are sampling times after 5 Gy irradiation. Treated protein samples were collected at 24 h after 5 Gy. The same protein comparison is used for RNA 6 h only as a cross-time reference within each cell line. A375 contributes RNA-only lncRNA results.
+The RNA workbook contains three technical measurements per biological condition, and the proteomics workbook contains four. Each condition has one biological sample. RNA 6 h and 24 h are sampling times after 5 Gy irradiation. Treated protein samples were collected at 24 h after 5 Gy. Correlation and direction tables use the matched 24 h measurements. Candidate-level evidence may include RNA 6 h with an explicit cross-time label. A375 contributes RNA-only lncRNA results.
 
 ## Table 1 — RNA–protein concordance
 
