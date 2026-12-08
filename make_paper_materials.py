@@ -1,6 +1,7 @@
 """Build manuscript and figures from processed pipeline outputs."""
 import argparse
 from pathlib import Path
+from matplotlib.colors import TwoSlopeNorm
 
 from docx import Document
 import matplotlib
@@ -13,6 +14,8 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("results", type=Path)
 parser.add_argument("manuscript", type=Path)
 parser.add_argument("out", type=Path)
+parser.add_argument("--candidate-pairs", type=Path,
+                    default=Path(__file__).resolve().parent / "paper/candidate_pairs.csv")
 args = parser.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 
@@ -85,6 +88,83 @@ top.to_csv(args.out / "Table_2_top_lncRNA_candidates.csv", index=False)
 ranked.to_csv(args.out / "Table_S1_all_ranked_lncRNAs.csv", index=False)
 matched.to_csv(args.out / "Table_S2_matched_RNA_protein_effects.csv.gz", index=False,
                compression={"method": "gzip", "mtime": 0})
+
+# Compare directions only where both assays meet the descriptive magnitude cutoff.
+cutoff = np.log2(1.5)
+large = matched.loc[matched.rna_log2_fc.abs().ge(cutoff)
+                    & matched.protein_log2_fc.abs().ge(cutoff)].copy()
+large["direction_pattern"] = (
+    np.where(large.rna_log2_fc.gt(0), "RNA up", "RNA down") + pd.Series(
+        np.where(large.protein_log2_fc.gt(0), ", protein up", ", protein down"),
+        index=large.index,
+    )
+)
+large.to_csv(args.out / "Table_S3_large_matched_effects.csv", index=False)
+patterns = ["RNA up, protein up", "RNA down, protein down",
+            "RNA up, protein down", "RNA down, protein up"]
+directions = (large.groupby(["cell_line", "time", "direction_pattern"]).size()
+              .unstack(fill_value=0).reindex(columns=patterns, fill_value=0))
+directions.to_csv(args.out / "Table_3_matched_direction_counts.csv")
+
+definitions = pd.read_csv(args.candidate_pairs)
+candidate_rna = ranked[[
+    "entrez_id", "cell_line", "time", "rank", "rna_log2_fc",
+    "control_pooled_counts", "dose_pooled_counts",
+]].rename(columns={"entrez_id": "lncrna_entrez_id", "rna_log2_fc": "lncrna_log2_fc"})
+rna_neighbor = pd.read_csv(args.results / "rna_effects.csv.gz")[[
+    "entrez_id", "cell_line", "time", "rna_log2_fc",
+]].dropna(subset=["entrez_id"])
+rna_neighbor = rna_neighbor.drop_duplicates(["entrez_id", "cell_line", "time"], keep=False)
+rna_neighbor = rna_neighbor.rename(columns={"entrez_id": "neighbor_entrez_id",
+                                           "rna_log2_fc": "neighbor_rna_log2_fc"})
+protein_neighbor = pd.read_csv(args.results / "protein_effects.csv.gz")[[
+    "entrez_id", "cell_line", "protein_log2_fc",
+]].rename(columns={"entrez_id": "neighbor_entrez_id"})
+protein_neighbor["cell_line"] = protein_neighbor.cell_line.map({"Mel5": "SK-mel-5", "Mel28": "SK-mel-28"})
+pairs = definitions.merge(candidate_rna, on="lncrna_entrez_id", validate="one_to_many")
+pairs = pairs.loc[pairs.cell_line.isin(protein_neighbor.cell_line)].copy()
+pairs = pairs.merge(rna_neighbor, on=["neighbor_entrez_id", "cell_line", "time"],
+                    how="left", validate="many_to_one")
+pairs = pairs.merge(protein_neighbor, on=["neighbor_entrez_id", "cell_line"],
+                    how="left", validate="many_to_one")
+pairs["protein_status"] = np.where(pairs.protein_log2_fc.notna(),
+                                   "quantified", "no qualifying estimate")
+pairs = pairs.sort_values(["lncrna", "cell_line", "time"], key=lambda field: (
+    field.map({"6h": 6, "24h": 24}) if field.name == "time" else field
+))
+pairs.to_csv(args.out / "Table_4_lncrna_neighbor_comparisons.csv", index=False)
+
+fig, axes = plt.subplots(1, 2, figsize=(10.8, 5), layout="constrained",
+                         gridspec_kw={"width_ratios": [1, 1.25]})
+ordered = [(row.cell_line, row.rna_time) for row in concordance.itertuples()]
+direction_plot = directions.reindex(ordered, fill_value=0)
+direction_plot.index = [f"{line} · RNA {time}" for line, time in ordered]
+direction_plot.plot.barh(stacked=True, color=[blue, "#448C84", orange, "#D78C57"],
+                         width=.64, ax=axes[0])
+axes[0].invert_yaxis()
+axes[0].set(xlabel="Matched genes changing ≥1.5-fold in both assays", ylabel="")
+axes[0].set_title("A  Direction of large matched effects", loc="left", fontweight="bold")
+axes[0].legend(loc="upper center", bbox_to_anchor=(.5, -.14), ncol=2, fontsize=7, frameon=False)
+
+effect_columns = ["lncrna_log2_fc", "neighbor_rna_log2_fc", "protein_log2_fc"]
+values = pairs[effect_columns].to_numpy()
+palette = plt.colormaps["RdBu"].copy()
+palette.set_bad("#e9e9e9")
+limit = max(1, np.nanmax(np.abs(values)))
+heat = axes[1].imshow(values, cmap=palette, norm=TwoSlopeNorm(0, -limit, limit), aspect="auto")
+axes[1].set_xticks(range(3), ["lncRNA", "Neighbor mRNA", "Protein*"])
+axes[1].set_yticks(range(len(pairs)), [
+    f"{row.lncrna} / {row.neighbor}\n{row.cell_line} · RNA {row.time}"
+    for row in pairs.itertuples()
+], fontsize=8)
+for (row, col), value in np.ndenumerate(values):
+    label = "NA" if np.isnan(value) else f"{value:+.2f}"
+    axes[1].text(col, row, label, ha="center", va="center", fontsize=8,
+                 color="white" if np.isfinite(value) and abs(value) > .65 * limit else "#222222")
+axes[1].set_title("B  Annotated lncRNA–neighbor pairs", loc="left", fontweight="bold")
+axes[1].set_xlabel("* Protein collection time unknown")
+fig.colorbar(heat, ax=axes[1], label="Log₂ fold change")
+save(fig, "Figure_4_matched_directions_and_lncrna_neighbors")
 
 doc = Document()
 for line in args.manuscript.read_text().splitlines():

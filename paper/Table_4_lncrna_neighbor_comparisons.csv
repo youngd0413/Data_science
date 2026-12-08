@@ -1,0 +1,8 @@
+lncrna,lncrna_entrez_id,neighbor,neighbor_entrez_id,hgnc_annotation,source,cell_line,time,rank,lncrna_log2_fc,control_pooled_counts,dose_pooled_counts,neighbor_rna_log2_fc,protein_log2_fc,protein_status
+DDX11-AS1,100506660,DDX11,1663,DDX11 antisense RNA 1,https://www.ncbi.nlm.nih.gov/gene/100506660,SK-mel-28,6h,2,3.70141896261423,2,41,0.1460442918975655,,no qualifying estimate
+DDX11-AS1,100506660,DDX11,1663,DDX11 antisense RNA 1,https://www.ncbi.nlm.nih.gov/gene/100506660,SK-mel-5,6h,2,4.420712129138226,0,52,-0.3209033286046221,,no qualifying estimate
+MRPS30-DT,100506674,MRPS30,10884,MRPS30 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/100506674,SK-mel-28,6h,31,2.336854861144782,44,128,-0.043505518617886,0.5260873522575906,quantified
+MRPS30-DT,100506674,MRPS30,10884,MRPS30 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/100506674,SK-mel-28,24h,254,-0.6384584450106106,44,44,0.2388226724307269,0.5260873522575906,quantified
+MRPS30-DT,100506674,MRPS30,10884,MRPS30 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/100506674,SK-mel-5,6h,3,4.39360959282767,0,48,-0.3919045105448262,-0.0404647695151929,quantified
+MRPS30-DT,100506674,MRPS30,10884,MRPS30 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/100506674,SK-mel-5,24h,1,5.426313491497397,0,164,-0.1391092981499202,-0.0404647695151929,quantified
+SMC2-DT,101928550,SMC2,10592,SMC2 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/101928550,SK-mel-28,6h,1,3.779179771205597,0,31,0.0082083720617305,0.1572869714090963,quantified

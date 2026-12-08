@@ -19,7 +19,9 @@ e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526
 | Cross-omics concordance | All four regenerated comparison rows agreed with the published concordance table |
 | Matched effects | 18,806 total gene-by-comparison rows, representing 4,634–4,768 matched genes per comparison |
 | lncRNA rankings | All 4,088 regenerated ranking entries agreed with the published Excel sheet |
+| Direction classification | 287 gene-by-contrast entries passed the 1.5-fold threshold in both assays. Their sign totals agreed with the concordance summary |
+| Annotated lncRNA–neighbor comparisons | Seven cell-line and time comparisons across three annotated pairs, with two protein estimates explicitly missing |
 | Candidate summary | 18 entries, with three ranked lncRNAs for each of six RNA contrasts |
-| Manuscript and figures | The Word document opened programmatically, all three PNGs passed image integrity checks, and each PDF contained one page |
+| Manuscript and figures | The Word document opened programmatically, all four PNGs passed image integrity checks, and each PDF contained one page |
 
 These checks verify computational reproducibility of the published results. The statistical analysis remains descriptive because there is one biological sample per condition. [Study design and limitations](../README.md#limitations) · [Data dictionary](data_dictionary.md)

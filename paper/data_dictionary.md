@@ -40,3 +40,11 @@ Each row is a uniquely matched Entrez gene in one cross-omics comparison. RNA co
 ## Interpretation
 
 All changes are oriented as 5 Gy versus control. Signs indicate higher or lower measurements after irradiation. Effect sizes and ranks describe these samples. The technical repeats provide no estimate of between-biological-sample variance.
+
+## Tables 3 and S3 — direction of large matched effects
+
+Table 3 counts four direction patterns per cell line and RNA time point. Table S3 lists the corresponding matched genes. These tables require an absolute log₂ fold change of at least log₂(1.5) in both RNA and protein. The direction pattern joins the sign of the RNA effect and the sign of the protein effect. A count is a gene-by-contrast observation.
+
+## Table 4 — annotated lncRNA–neighbor comparisons
+
+Each row is one selected pair in a cell-line and RNA time contrast that passed the lncRNA count filter and had a corresponding cell-line proteomics comparison. The pair definitions and annotation source are in [candidate_pairs.csv](candidate_pairs.csv). Control and dose counts refer to the lncRNA, and rank refers to its position within that RNA contrast. The three effect columns correspond to the lncRNA, neighboring mRNA and corresponding protein. Blank protein effects indicate no qualifying estimate and are displayed as NA. The same protein effect may appear for two RNA times because proteomic sampling time was unknown.

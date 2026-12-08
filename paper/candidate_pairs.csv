@@ -1,0 +1,4 @@
+lncrna,lncrna_entrez_id,neighbor,neighbor_entrez_id,hgnc_annotation,source
+MRPS30-DT,100506674,MRPS30,10884,MRPS30 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/100506674
+SMC2-DT,101928550,SMC2,10592,SMC2 divergent transcript,https://www.ncbi.nlm.nih.gov/gene/101928550
+DDX11-AS1,100506660,DDX11,1663,DDX11 antisense RNA 1,https://www.ncbi.nlm.nih.gov/gene/100506660
