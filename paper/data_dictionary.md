@@ -1,0 +1,42 @@
+# Data dictionary
+
+## Analysis units
+
+The RNA workbook contains three technical measurements per biological condition, and the proteomics workbook contains four. Each condition has one biological sample. RNA 6 h and 24 h are sampling times after 5 Gy irradiation. Protein sampling time is unknown. The protein comparison is reused for both RNA times within each matched cell line. A375 contributes RNA-only lncRNA results.
+
+## Table 1 — RNA–protein concordance
+
+Each row is one cell line and RNA sampling time.
+
+| Field | Meaning |
+|---|---|
+| cell_line, rna_time | Cell line and RNA time after 5 Gy irradiation |
+| genes | Unique matched Entrez IDs passing the count and complete protein detection filters |
+| pearson_r, spearman_rho | Descriptive cross-gene correlations of signed log₂ fold changes |
+| spearman_rho_pooled_cpm | Rank correlation using RNA effects estimated from pooled counts per million |
+| nonzero_both, same_direction | Count of genes with nonzero effects in both assays and the subset with the same sign |
+| both_at_least_1_5x, same_direction_at_least_1_5x | Count meeting a 1.5-fold magnitude in both modalities and its same-sign subset |
+
+## Tables 2 and S1 — lncRNA ranking
+
+Each row is one lncRNA in one cell-line and time contrast. Table 2 reports the top three per contrast. Table S1 reports all entries that pass the count filter.
+
+| Field | Meaning |
+|---|---|
+| rank | Position within the contrast by descending absolute log₂ fold change |
+| symbol, rna_symbol | HGNC-approved symbol and original workbook symbol |
+| hgnc_id, entrez_id, name | HGNC identifier, Entrez Gene identifier and HGNC name |
+| rna_log2_fc, abs_log2_fc, fold_ratio_5gy_vs_control | Signed change, absolute change and 2 raised to the signed log₂ change |
+| control_pooled_counts, dose_pooled_counts | Sums of the three technical raw count measurements in each arm |
+| control_detect_ge5, dose_detect_ge5 | Number of technical columns with at least five counts in each arm |
+| rna_log2_fc_pooled_cpm | Sensitivity effect estimated using pooled CPM with a 0.5 CPM offset |
+| direction_agrees_with_pooled_cpm | Whether the primary and pooled-CPM effect signs agree |
+| passes_count_qc | Whether one arm has at least 30 pooled counts and at least two columns with five counts each |
+
+## Table S2 — matched RNA–protein effects
+
+Each row is a uniquely matched Entrez gene in one cross-omics comparison. RNA columns give the source feature symbol, pooled counts and signed effects. Protein columns give the source protein record, accession, symbol, numbers of usable technical measurements in each condition, and the signed protein effect. Protein rows are indexed from zero in the extracted workbook table.
+
+## Interpretation
+
+All changes are oriented as 5 Gy versus control. Signs indicate higher or lower measurements after irradiation. Effect sizes and ranks describe these samples. The technical repeats provide no estimate of between-biological-sample variance.

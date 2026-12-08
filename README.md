@@ -9,6 +9,24 @@ Each condition is represented by one biological sample measured three times for 
 
 The first analysis establishes the extent of agreement among shared features. The second extends the analysis to non-coding transcripts using their own RNA measurements. The results are descriptive because each condition has one biological sample.
 
+## Paper materials
+
+- [Editable English manuscript](paper/Manuscript.docx) and [Markdown source](paper/manuscript.md) include an abstract, methods, results, discussion and figure and table legends.
+- [Figure 1 — technical QC](paper/Figure_1_technical_QC.pdf), [Figure 2 — RNA–protein concordance](paper/Figure_2_RNA_protein_concordance.pdf) and [Figure 3 — lncRNA candidates](paper/Figure_3_lncRNA_candidates.pdf) are available as PDF and 300 DPI PNG.
+- [Main and supplementary tables](paper/) and the [data dictionary](paper/data_dictionary.md) document the reported values and analysis units.
+
+## Run the full pipeline
+
+Install the Python requirements and supply the two original workbooks and the HGNC table. Use a separate output directory for a rerun.
+
+```sh
+python -m pip install -r requirements.txt
+curl -fLsS https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt -o hgnc.tsv
+./run_pipeline.sh /path/to/proteomics.xlsx /path/to/QuantSeq.xlsx hgnc.tsv run_output
+```
+
+The pipeline generates processed QC, per-feature effects, RNA–protein concordance, lncRNA rankings and paper materials. The Word document is rendered from the manuscript source, which describes the supplied study and its published results. Scripts for the individual analysis stages are documented below.
+
 ## Reproduce stage 1 — RNA–protein concordance
 
 With Python 3.12 and the two original workbooks:
