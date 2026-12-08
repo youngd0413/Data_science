@@ -1,5 +1,6 @@
 *.xlsx
 !results/lncRNA_5Gy_rankings.xlsx
+!paper/Top20_lncrnas_and_references.xlsx
 work_protein/
 hgnc.tsv
 __pycache__/
