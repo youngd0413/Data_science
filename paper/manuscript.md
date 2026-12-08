@@ -46,7 +46,7 @@ Figure 1. Processed-data quality across technical measurements. (A) Sums of raw 
 
 Figure 2. RNA–protein fold-change concordance following 5 Gy irradiation. Each point is one matched Entrez gene. Panels show the RNA time point at 6 h or 24 h for SK-mel-5 or SK-mel-28. The same protein 5 Gy versus control contrast is used for both RNA time points within a cell line. The protein collection time is unknown. Axes are identical across panels. The displayed Spearman coefficients are descriptive, and n counts matched genes.
 
-Figure 3. Top-ranked lncRNAs at 6 h and 24 h after 5 Gy irradiation. Each panel shows the three largest absolute log2 fold changes after applying the minimum RNA count filter. Bars preserve the sign of each effect, with positive values indicating higher RNA abundance after irradiation. A375 was measured by RNA only.
+Figure 3. Top-ranked lncRNAs at 6 h and 24 h after 5 Gy irradiation. Each panel shows the three largest absolute log2 fold changes after applying the minimum RNA count filter. Labels give the rank and signed effect size. Blue bars indicate higher RNA abundance after irradiation, and orange bars indicate lower abundance. A375 was measured by RNA only.
 
 ## Table legends
 

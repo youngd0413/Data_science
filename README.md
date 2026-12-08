@@ -36,6 +36,12 @@ Each assay condition contains one biological sample measured three times for Qua
 
 ![Four scatterplots comparing RNA and protein log2 fold changes in SK-mel-5 and SK-mel-28](paper/Figure_2_RNA_protein_concordance.png)
 
+### Top-ranked lncRNAs
+
+Each panel shows ranks 1–3 by absolute log₂ fold change for one cell line and RNA time point. Bar labels show the signed effect. Blue indicates higher RNA abundance after 5 Gy, and orange indicates lower abundance. [Full rankings (Excel)](results/lncRNA_5Gy_rankings.xlsx)
+
+![Top three lncRNAs ranked in each of the six RNA comparisons](paper/Figure_3_lncRNA_candidates.png)
+
 ## Run
 
 Use Bash, Python 3.12, the two original Excel workbooks and an HGNC complete-set TSV. Run from the repository root. The [execution review](paper/result_review.md) records the checks performed on the published run.

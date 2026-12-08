@@ -71,7 +71,11 @@ for panel, ax, (line, time) in zip("ABCDEF", axes.flat, (
     panel_data = top.loc[top.cell_line.eq(line) & top.time.eq(time)].sort_values("rank")
     effect = panel_data.rna_log2_fc
     ax.axvline(0, color=".35", linewidth=.8)
-    ax.barh(panel_data.symbol, effect, color=np.where(effect.ge(0), blue, orange))
+    labels = [f"{row.rank}. {row.symbol}" for row in panel_data.itertuples()]
+    bars = ax.barh(labels, effect, color=np.where(effect.ge(0), blue, orange))
+    ax.bar_label(bars, labels=[f"{value:+.2f}" for value in effect], padding=3, fontsize=8)
+    extent = top.rna_log2_fc.abs().max() + 1.1
+    ax.set_xlim(-extent, extent)
     ax.invert_yaxis()
     ax.set_title(f"{panel}  {line} · {time}", loc="left", fontweight="bold")
 fig.supxlabel("RNA log₂ fold change (5 Gy / control)")
