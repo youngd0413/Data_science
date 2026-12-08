@@ -23,6 +23,6 @@ e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526
 | Annotated lncRNA–neighbor comparisons | Seven cell-line and time comparisons across three annotated pairs, with two protein estimates explicitly missing |
 | Candidate summary | 18 entries, with three ranked lncRNAs for each of six RNA contrasts |
 | Top-20 literature screen | Six groups of 20, 98 distinct candidates, 78 retained evidence records and 22 measured matched-time links |
-| Manuscript and figures | The Word document opened programmatically, all six PNGs passed image integrity checks, and each PDF contained one page |
+| Manuscript and figures | The Word document opened programmatically, all five publication PNGs passed image integrity checks, and each PDF contained one page |
 
 These checks verify computational reproducibility of the published results. The statistical analysis remains descriptive because there is one biological sample per condition. [Study design and limitations](../README.md#limitations) · [Data dictionary](data_dictionary.md)

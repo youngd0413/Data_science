@@ -46,30 +46,23 @@ Figure 2 shows the matched 24 h comparisons for SK-mel-5 and SK-mel-28.
 
 Among the 145 SK-mel-5 genes that changed by at least 1.5-fold in both assays in the RNA 24 h comparison, **104 moved in the same direction** (36 higher and 68 lower in both assays), and **41 moved in opposite directions**. The effect-size cutoff defines this descriptive subset. [Direction counts](paper/Table_3_matched_direction_counts.csv) · [Gene-level subset](paper/Table_S3_large_matched_effects.csv)
 
-### Top-ranked lncRNAs
+### Figure 3 · Top 20 lncRNAs per RNA comparison
 
-Each panel shows ranks 1–3 by absolute log₂ fold change for one cell line and RNA time point. Bar labels show the signed effect. Blue indicates higher RNA abundance after 5 Gy, and orange indicates lower abundance. [Full rankings (Excel)](results/lncRNA_5Gy_rankings.xlsx)
+![Ranked lncRNA log2 fold changes for the six RNA comparisons](paper/Figure_3_lncRNA_candidates.png)
 
-![Top three lncRNAs ranked in each of the six RNA comparisons](paper/Figure_3_lncRNA_candidates.png)
+[Figure 3 PDF](paper/Figure_3_lncRNA_candidates.pdf) · [Top 20 and references (Excel)](paper/Top20_lncrnas_and_references.xlsx)
 
-### Annotated lncRNA–neighbor comparisons
+### Figure 4 · Matched 24 h direction counts and lncRNA–neighbor comparisons
 
-The RNA ranking was followed by a comparison of three selected annotated pairs. In SK-mel-5, MRPS30-DT increased at both RNA time points, while MRPS30 protein log₂ fold change was approximately zero (−0.04). In SK-mel-28 at RNA 6 h, SMC2-DT increased (+3.78), with smaller changes in SMC2 mRNA (+0.01) and protein (+0.16). DDX11-AS1 was compared with DDX11 mRNA, and no DDX11 protein value met the analysis criteria. [Pair definitions](paper/candidate_pairs.csv) · [Three-layer comparison table](paper/Table_4_lncrna_neighbor_comparisons.csv)
+![24 h RNA and protein direction counts and the matched lncRNA, neighboring mRNA and protein fold changes](paper/Figure_4_matched_directions_and_lncrna_neighbors.png)
 
-![Direction counts and annotated lncRNA, neighboring mRNA and protein fold changes](paper/Figure_4_matched_directions_and_lncrna_neighbors.png)
+[Figure 4 PDF](paper/Figure_4_matched_directions_and_lncrna_neighbors.pdf) · [Pair-level data](paper/Table_4_lncrna_neighbor_comparisons.csv)
 
-### Literature-linked proteins at matched 24 h
+### Figure 5 · Literature-linked proteins at matched 24 h
 
-The PubMed screen retained 78 evidence records for 43 of 98 distinct candidates. Binding, regulatory, activity and other reported connections are labeled in the evidence table. Twenty-one candidates returned no records under the recorded queries, and 34 others had no retained protein evidence. A375 has RNA profiles only. [Top 20 per contrast and references (Excel)](paper/Top20_lncrnas_and_references.xlsx) · [Search audit](paper/Table_S4_literature_search_coverage.csv) · [PMID-indexed evidence and measured effects](paper/Table_S5_literature_edges_and_protein_effects.csv)
+![24 h lncRNA effects versus linked protein effects with candidate counts and Spearman coefficients](paper/Figure_5_literature_linked_proteins.png)
 
-| Cell line | lncRNAs with measured links | Unique links | Spearman ρ with median linked protein |
-| --- | ---: | ---: | ---: |
-| SK-mel-5 | 9 | 18 | 0.250 |
-| SK-mel-28 | 4 | 4 | −0.400 |
-
-![Time-matched lncRNA effects versus median literature-linked protein effects](paper/Figure_5_literature_linked_proteins.png)
-
-Each point uses a candidate's RNA log₂ fold change and the median change of its measured linked proteins. These small, selected sets describe the observed abundance profiles. See the [detailed figure legends and discussion](paper/manuscript.md) and [top-20 panels for all six contrasts](paper/Figure_S1_top20_lncrnas.pdf).
+[Figure 5 PDF](paper/Figure_5_literature_linked_proteins.pdf) · [Measured effects and references](paper/Table_S5_literature_edges_and_protein_effects.csv)
 
 ## Run
 
@@ -88,7 +81,7 @@ The HGNC URL serves the current annotation table. For an exact annotation match,
 | Material | Location |
 | --- | --- |
 | Editable English manuscript and legends | [Word](paper/Manuscript.docx) · [Markdown](paper/manuscript.md) |
-| Publication figures | [Technical QC](paper/Figure_1_technical_QC.pdf) · [RNA–protein concordance](paper/Figure_2_RNA_protein_concordance.pdf) · [Top lncRNAs](paper/Figure_3_lncRNA_candidates.pdf) · [Direction counts and lncRNA–neighbor comparisons](paper/Figure_4_matched_directions_and_lncrna_neighbors.pdf) |
+| Publication figures | [Technical QC](paper/Figure_1_technical_QC.pdf) · [RNA–protein concordance](paper/Figure_2_RNA_protein_concordance.pdf) · [Top 20 lncRNAs](paper/Figure_3_lncRNA_candidates.pdf) · [Direction counts and lncRNA–neighbor comparisons](paper/Figure_4_matched_directions_and_lncrna_neighbors.pdf) |
 | Main tables | [Concordance](paper/Table_1_RNA_protein_concordance.csv) · [Top lncRNAs](paper/Table_2_top_lncRNA_candidates.csv) · [Direction counts](paper/Table_3_matched_direction_counts.csv) · [lncRNA–neighbor comparisons](paper/Table_4_lncrna_neighbor_comparisons.csv) |
 | Supplementary data | [All ranked lncRNAs (CSV)](paper/Table_S1_all_ranked_lncRNAs.csv) · [Matched RNA–protein effects (CSV.GZ)](paper/Table_S2_matched_RNA_protein_effects.csv.gz) · [Large matched effects (CSV)](paper/Table_S3_large_matched_effects.csv) |
 | Processed technical QC and effect sizes | [Analysis results](results/) |

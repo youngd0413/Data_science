@@ -77,8 +77,9 @@ fig.supylabel("24 h protein log₂ fold change (5 Gy / control)")
 save(fig, "Figure_2_RNA_protein_concordance")
 
 ranked = pd.read_excel(args.results / "lncRNA_5Gy_rankings.xlsx", sheet_name="All ranked")
-top = ranked.loc[ranked["rank"].le(3)].copy()
-fig, axes = plt.subplots(3, 2, figsize=(8.2, 6.8), sharex=True, layout="constrained")
+top = ranked.loc[ranked["rank"].le(20)].copy()
+fig, axes = plt.subplots(3, 2, figsize=(11, 15), sharex=True, layout="constrained")
+fig.suptitle("Top 20 lncRNAs per RNA comparison", fontweight="bold")
 for panel, ax, (line, time) in zip("ABCDEF", axes.flat, (
     (line, time) for line in ("SK-mel-5", "SK-mel-28", "A375") for time in ("24h", "6h")
 )):
@@ -87,7 +88,8 @@ for panel, ax, (line, time) in zip("ABCDEF", axes.flat, (
     ax.axvline(0, color=".35", linewidth=.8)
     labels = [f"{row.rank}. {row.symbol}" for row in panel_data.itertuples()]
     bars = ax.barh(labels, effect, color=np.where(effect.ge(0), blue, orange))
-    ax.bar_label(bars, labels=[f"{value:+.2f}" for value in effect], padding=3, fontsize=8)
+    ax.bar_label(bars, labels=[f"{value:+.2f}" for value in effect], padding=3, fontsize=6)
+    ax.tick_params(axis="y", labelsize=7)
     extent = top.rna_log2_fc.abs().max() + 1.1
     ax.set_xlim(-extent, extent)
     ax.invert_yaxis()
@@ -95,7 +97,7 @@ for panel, ax, (line, time) in zip("ABCDEF", axes.flat, (
 fig.supxlabel("RNA log₂ fold change (5 Gy / control)")
 save(fig, "Figure_3_lncRNA_candidates")
 concordance.to_csv(args.out / "Table_1_RNA_protein_concordance.csv", index=False)
-top.to_csv(args.out / "Table_2_top_lncRNA_candidates.csv", index=False)
+top.loc[top["rank"].le(3)].to_csv(args.out / "Table_2_top_lncRNA_candidates.csv", index=False)
 ranked.to_csv(args.out / "Table_S1_all_ranked_lncRNAs.csv", index=False)
 matched.to_csv(args.out / "Table_S2_matched_RNA_protein_effects.csv.gz", index=False,
                compression={"method": "gzip", "mtime": 0})
@@ -158,22 +160,23 @@ axes[0].set_title("A  Direction of large matched effects", loc="left", fontweigh
 axes[0].legend(loc="upper center", bbox_to_anchor=(.5, -.14), ncol=2, fontsize=7, frameon=False)
 
 effect_columns = ["lncrna_log2_fc", "neighbor_rna_log2_fc", "protein_log2_fc"]
-values = pairs[effect_columns].to_numpy()
+matched_pairs = pairs.loc[pairs.time.eq("24h")]
+values = matched_pairs[effect_columns].to_numpy()
 palette = plt.colormaps["RdBu"].copy()
 palette.set_bad("#e9e9e9")
 limit = max(1, np.nanmax(np.abs(values)))
 heat = axes[1].imshow(values, cmap=palette, norm=TwoSlopeNorm(0, -limit, limit), aspect="auto")
 axes[1].set_xticks(range(3), ["lncRNA", "Neighbor mRNA", "Protein 24 h"])
-axes[1].set_yticks(range(len(pairs)), [
+axes[1].set_yticks(range(len(matched_pairs)), [
     f"{row.lncrna} / {row.neighbor}\n{row.cell_line} · RNA {row.time}"
-    for row in pairs.itertuples()
+    for row in matched_pairs.itertuples()
 ], fontsize=8)
 for (row, col), value in np.ndenumerate(values):
     label = "NA" if np.isnan(value) else f"{value:+.2f}"
     axes[1].text(col, row, label, ha="center", va="center", fontsize=8,
                  color="white" if np.isfinite(value) and abs(value) > .65 * limit else "#222222")
-axes[1].set_title("B  Annotated lncRNA–neighbor pairs", loc="left", fontweight="bold")
-axes[1].set_xlabel("6 h RNA rows are cross-time comparisons")
+axes[1].set_title("B  lncRNA–neighbor pairs at matched 24 h", loc="left", fontweight="bold")
+axes[1].set_xlabel("Only pairs passing the 24 h RNA count filter")
 fig.colorbar(heat, ax=axes[1], label="Log₂ fold change")
 save(fig, "Figure_4_matched_directions_and_lncrna_neighbors")
 

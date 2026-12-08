@@ -53,24 +53,6 @@ with pd.ExcelWriter(args.out / "Top20_lncrnas_and_references.xlsx", engine="open
         sheet.freeze_panes = "A2"
         sheet.auto_filter.ref = sheet.dimensions
 
-fig, axes = plt.subplots(3, 2, figsize=(10, 15), layout="constrained", sharex=True)
-for ax, (line, time) in zip(axes.flat, (
-    (line, time) for line in ("SK-mel-5", "SK-mel-28", "A375") for time in ("24h", "6h")
-)):
-    subset = top.loc[top.cell_line.eq(line) & top.time.eq(time)].sort_values("rank")
-    labels = [f"{row.rank}. {row.symbol}" for row in subset.itertuples()]
-    effect = subset.rna_log2_fc
-    ax.barh(labels, effect, color=np.where(effect.ge(0), "#236A8D", "#AF4C21"))
-    ax.axvline(0, color=".5", linewidth=.7)
-    ax.invert_yaxis()
-    ax.tick_params(axis="y", labelsize=7)
-    ax.set_title(f"{line} · RNA {time[:-1]} h")
-fig.supxlabel("lncRNA log₂ fold change (5 Gy / control)")
-for ext in ("pdf", "png"):
-    fig.savefig(args.out / f"Figure_S1_top20_lncrnas.{ext}", dpi=300)
-plt.close(fig)
-
-
 edges = top.merge(evidence, on="symbol", how="inner")
 edges = edges.merge(protein, on=["cell_line", "protein_entrez_id"], how="left",
                     validate="many_to_one")
@@ -116,12 +98,12 @@ for ax, line in zip(axes, ("SK-mel-5", "SK-mel-28")):
         ax.text(.5, .5, "No qualifying measured edges", ha="center", transform=ax.transAxes)
     ax.set_title(f"{line} · 24 h matched")
     rho = summary[-1]["spearman_rho_descriptive"]
-    rho_label = f"ρ = {rho:.2f}" if np.isfinite(rho) else "ρ unavailable"
+    rho_label = f"Spearman ρ = {rho:.2f}" if np.isfinite(rho) else "Spearman ρ unavailable"
     ax.text(.04, .96, f"{len(units)} lncRNAs · {rho_label}", transform=ax.transAxes,
             va="top", fontsize=8)
     ax.margins(.2)
     units.assign(cell_line=line).to_csv(args.out / f"literature_{line}_plot_points.csv", index=False)
-fig.supxlabel("lncRNA log₂ fold change (5 Gy / control)")
+fig.supxlabel("lncRNA log₂ fold change at 24 h (5 Gy / control)")
 fig.supylabel("Median linked-protein log₂ fold change at 24 h")
 for ext in ("pdf", "png"):
     fig.savefig(args.out / f"Figure_5_literature_linked_proteins.{ext}", dpi=300)
