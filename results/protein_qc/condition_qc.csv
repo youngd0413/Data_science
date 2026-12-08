@@ -1,0 +1,5 @@
+condition,samples,proteins_detected_any,proteins_detected_all,median_cv_percent_complete
+Mel28_0gy,4,6060,5188,20.010821719453766
+Mel28_5gy,4,6071,5322,16.887901689436244
+Mel5_0gy,4,6182,5420,20.106979490719546
+Mel5_5gy,4,6179,5342,21.51789582771992

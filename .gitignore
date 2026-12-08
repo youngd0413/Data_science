@@ -1,0 +1,6 @@
+*.xlsx
+!results/lncRNA_5Gy_rankings.xlsx
+work_protein/
+hgnc.tsv
+__pycache__/
+.venv/
