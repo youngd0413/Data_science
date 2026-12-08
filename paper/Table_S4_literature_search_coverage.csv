@@ -1,0 +1,99 @@
+symbol,entrez_id,pubmed_hits,pubmed_records_returned,query,retrieval_error,retained_references,review_status
+PINCR,101927501,7,7,"""PINCR""[Title/Abstract] OR ""p53-induced noncoding RNA""[Title/Abstract]",,1,retained protein evidence
+RPL26L1-AS1,100268168,0,0,"""RPL26L1-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+LY6S-AS1,286122,0,0,"""LY6S-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+CASC9,101805492,104,20,"""CASC9""[Title/Abstract]",,2,retained protein evidence
+MORF4L2-AS1,340544,2,2,"""MORF4L2-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+PIK3CD-AS2,101929074,5,5,"""PIK3CD-AS2""[Title/Abstract]",,0,no protein evidence retained in this screen
+TM4SF1-AS1,100874091,10,10,"""TM4SF1-AS1""[Title/Abstract]",,1,retained protein evidence
+STXBP5-AS1,729178,18,18,"""STXBP5-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+UNC5B-AS1,728978,23,20,"""UNC5B-AS1""[Title/Abstract]",,2,retained protein evidence
+TP53TG1,11257,55,20,"""TP53TG1""[Title/Abstract]",,1,retained protein evidence
+CIRBP-AS1,148046,2,2,"""CIRBP-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+WDFY3-AS2,404201,28,20,"""WDFY3-AS2""[Title/Abstract]",,1,retained protein evidence
+JPX,554203,127,20,"""JPX""[Title/Abstract]",,1,retained protein evidence
+LINC00520,645687,41,20,"""LINC00520""[Title/Abstract]",,1,retained protein evidence
+PANTR1,100506421,11,11,"""PANTR1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01518,101929397,10,10,"""LINC01518""[Title/Abstract]",,1,retained protein evidence
+DHDDS-AS1,101928324,0,0,"""DHDDS-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+CARD8-AS1,100505812,13,13,"""CARD8-AS1""[Title/Abstract]",,1,retained protein evidence
+ACTA2-AS1,100132116,32,20,"""ACTA2-AS1""[Title/Abstract]",,2,retained protein evidence
+STARD4-AS1,100505678,18,18,"""STARD4-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+WT1-AS,51352,221,20,"""WT1-AS""[Title/Abstract]",,0,no protein evidence retained in this screen
+KCNMB2-AS1,104797538,15,15,"""KCNMB2-AS1""[Title/Abstract]",,1,retained protein evidence
+LINC01535,101927667,12,12,"""LINC01535""[Title/Abstract]",,1,retained protein evidence
+OBI1-AS1,100874222,2,2,"""OBI1-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01704,646268,0,0,"""LINC01704""[Title/Abstract]",,0,no exact-term PubMed hits
+SPATA41,388182,1,1,"""SPATA41""[Title/Abstract]",,0,no protein evidence retained in this screen
+VIM-AS1,100507347,32,20,"""VIM-AS1""[Title/Abstract]",,1,retained protein evidence
+AFAP1-AS1,84740,207,20,"""AFAP1-AS1""[Title/Abstract]",,1,retained protein evidence
+PURPL,643401,28,20,"""PURPL""[Title/Abstract]",,2,retained protein evidence
+LINC00525,84847,21,20,"""LINC00525""[Title/Abstract]",,2,retained protein evidence
+ATP2B1-AS1,338758,13,13,"""ATP2B1-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01152,102606463,8,8,"""LINC01152""[Title/Abstract]",,1,retained protein evidence
+APRG1,339883,8,8,"""APRG1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01366,257358,1,1,"""LINC01366""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01303,101927780,5,5,"""LINC01303""[Title/Abstract]",,2,retained protein evidence
+BISPR,105221694,17,17,"""BISPR""[Title/Abstract]",,2,retained protein evidence
+LOXL1-AS1,100287616,83,20,"""LOXL1-AS1""[Title/Abstract]",,1,retained protein evidence
+CATIP-AS1,101928513,2,2,"""CATIP-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+MRTFA-AS1,101927257,0,0,"""MRTFA-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+TIPARP-AS1,100287227,2,2,"""TIPARP-AS1""[Title/Abstract]",,1,retained protein evidence
+ZNF213-AS1,100507458,2,2,"""ZNF213-AS1""[Title/Abstract]",,1,retained protein evidence
+SFT2D1-DT,100289495,0,0,"""SFT2D1-DT""[Title/Abstract]",,0,no exact-term PubMed hits
+SMG7-AS1,284649,2,2,"""SMG7-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+TAF1A-AS1,100506161,2,2,"""TAF1A-AS1""[Title/Abstract]",,1,retained protein evidence
+DIP2C-AS1,414235,0,0,"""DIP2C-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+LINC02552,102723895,0,0,"""LINC02552""[Title/Abstract]",,0,no exact-term PubMed hits
+AP1G2-AS1,102724814,0,0,"""AP1G2-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+SOX2-OT,347689,79,20,"""SOX2-OT""[Title/Abstract]",,2,retained protein evidence
+LINC01531,100128682,0,0,"""LINC01531""[Title/Abstract]",,0,no exact-term PubMed hits
+TMEM254-AS1,219347,1,1,"""TMEM254-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC01220,731223,3,3,"""LINC01220""[Title/Abstract]",,2,retained protein evidence
+SMC2-DT,101928550,0,0,"""SMC2-DT""[Title/Abstract]",,0,no exact-term PubMed hits
+DDX11-AS1,100506660,47,20,"""DDX11-AS1""[Title/Abstract]",,1,retained protein evidence
+PCA3,50652,732,20,"""PCA3""[Title/Abstract]",,0,no protein evidence retained in this screen
+MAP3K14-AS1,100133991,5,5,"""MAP3K14-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+DSCR8,84677,16,16,"""DSCR8""[Title/Abstract]",,0,no protein evidence retained in this screen
+ZNF436-AS1,148898,4,4,"""ZNF436-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+COQ7-DT,102723385,0,0,"""COQ7-DT""[Title/Abstract]",,0,no exact-term PubMed hits
+CRADD-AS1,101928731,0,0,"""CRADD-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+B4GALT1-AS1,101929639,11,11,"""B4GALT1-AS1""[Title/Abstract]",,2,retained protein evidence
+RTCA-AS1,100506007,1,1,"""RTCA-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+OSGEPL1-AS1,101409258,0,0,"""OSGEPL1-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+ZNF652-AS1,102724596,0,0,"""ZNF652-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+PAPOLA-DT,730202,0,0,"""PAPOLA-DT""[Title/Abstract]",,0,no exact-term PubMed hits
+KBTBD6-DT,101929140,0,0,"""KBTBD6-DT""[Title/Abstract]",,0,no exact-term PubMed hits
+SLC25A21-AS1,100129794,13,13,"""SLC25A21-AS1""[Title/Abstract]",,1,retained protein evidence
+MKLN1-AS,100506881,45,20,"""MKLN1-AS""[Title/Abstract]",,1,retained protein evidence
+LINC01637,101928891,3,3,"""LINC01637""[Title/Abstract]",,1,retained protein evidence
+LNCOC1,100288181,6,6,"""LNCOC1""[Title/Abstract]",,1,retained protein evidence
+MRPS30-DT,100506674,5,5,"""MRPS30-DT""[Title/Abstract]",,1,retained protein evidence
+HDHD5-AS1,100130717,0,0,"""HDHD5-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+TGFB2-OT1,103611157,10,10,"""TGFB2-OT1""[Title/Abstract]",,2,retained protein evidence
+SAP30L-AS1,386627,5,5,"""SAP30L-AS1""[Title/Abstract]",,1,retained protein evidence
+LINC00115,79854,27,20,"""LINC00115""[Title/Abstract]",,2,retained protein evidence
+NR2F1-AS1,441094,66,20,"""NR2F1-AS1""[Title/Abstract]",,2,retained protein evidence
+TMEM51-AS1,200197,8,8,"""TMEM51-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+PRKAR2A-AS1,100506637,1,1,"""PRKAR2A-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+ITFG1-AS1,101927102,1,1,"""ITFG1-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC02620,101927523,0,0,"""LINC02620""[Title/Abstract]",,0,no exact-term PubMed hits
+PYDC2-AS1,103344926,0,0,"""PYDC2-AS1""[Title/Abstract]",,0,no exact-term PubMed hits
+BDNF-AS,497258,810,20,"""BDNF-AS""[Title/Abstract]",,0,no protein evidence retained in this screen
+RAD51-AS1,100505648,15,15,"""RAD51-AS1""[Title/Abstract]",,2,retained protein evidence
+MYHAS,100128560,3,3,"""MYHAS""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC00173,100287569,52,20,"""LINC00173""[Title/Abstract]",,2,retained protein evidence
+CAPN10-DT,101752400,1,1,"""CAPN10-DT""[Title/Abstract]",,0,no protein evidence retained in this screen
+LINC02941,100507477,0,0,"""LINC02941""[Title/Abstract]",,0,no exact-term PubMed hits
+ITGB2-AS1,100505746,23,20,"""ITGB2-AS1""[Title/Abstract]",,1,retained protein evidence
+DCST1-AS1,100505666,24,20,"""DCST1-AS1""[Title/Abstract]",,1,retained protein evidence
+LINC00910,100130581,4,4,"""LINC00910""[Title/Abstract]",,0,no protein evidence retained in this screen
+ZNF571-AS1,100507433,3,3,"""ZNF571-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+SLFNL1-AS1,100507178,2,2,"""SLFNL1-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+PWAR5,8123,4,4,"""PWAR5""[Title/Abstract]",,0,no protein evidence retained in this screen
+PPP1R26-AS1,100506599,4,4,"""PPP1R26-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+GSEC,399972,103,20,"""GSEC""[Title/Abstract]",,0,no protein evidence retained in this screen
+SP2-AS1,100506325,2,2,"""SP2-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen
+FTO-IT1,100505692,2,2,"""FTO-IT1""[Title/Abstract]",,2,retained protein evidence
+CASC2,255082,182,20,"""CASC2""[Title/Abstract]",,1,retained protein evidence
+PTPRD-AS1,101929407,7,7,"""PTPRD-AS1""[Title/Abstract]",,0,no protein evidence retained in this screen

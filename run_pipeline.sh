@@ -16,3 +16,5 @@ for file in sample_qc.csv condition_qc.csv sample_pearson.csv sample_pairwise_ov
 done
 python "$repo_dir/rank_lncrna.py" "$2" "$4/rna_effects.csv.gz" "$3" "$4/lncRNA_5Gy_rankings.xlsx"
 python "$repo_dir/make_paper_materials.py" "$4" "$repo_dir/paper/manuscript.md" "$4/paper"
+
+python "$repo_dir/literature_integration.py" "$4" "$repo_dir/paper/literature_evidence.csv" "$repo_dir/paper/pubmed_search.json" "$4/paper"

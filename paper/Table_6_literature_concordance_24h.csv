@@ -1,0 +1,3 @@
+cell_line,rna_and_protein_time,unique_edges,lncrnas,unique_proteins,binding_only_lncrnas,binding_only_spearman,pearson_r_descriptive,spearman_rho_descriptive
+SK-mel-5,24h,18,9,17,8,0.30952380952380953,-0.1436429374861911,0.25
+SK-mel-28,24h,4,4,4,1,,-0.8756023726213386,-0.39999999999999997

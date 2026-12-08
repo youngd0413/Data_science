@@ -57,7 +57,7 @@ for panel, ax, row in zip("ABCD", axes.flat, concordance.itertuples()):
     ax.axhline(0, color=".6", linewidth=.7)
     ax.axvline(0, color=".6", linewidth=.7)
     ax.scatter(points.rna_log2_fc, points.protein_log2_fc, s=4, color=blue, alpha=.27, rasterized=True)
-    ax.set_title(f"{panel}  {row.cell_line} · RNA {row.rna_time}", loc="left", fontweight="bold")
+    ax.set_title(f"{panel}  {row.cell_line} · RNA {row.rna_time} / protein 24h", loc="left", fontweight="bold")
     ax.text(.03, .97, f"ρ = {row.spearman_rho:.3f}\nn = {row.genes:,} genes",
             transform=ax.transAxes, va="top")
     ax.set(xlim=(-max_x, max_x), ylim=(-max_y, max_y))
@@ -162,7 +162,7 @@ for (row, col), value in np.ndenumerate(values):
     axes[1].text(col, row, label, ha="center", va="center", fontsize=8,
                  color="white" if np.isfinite(value) and abs(value) > .65 * limit else "#222222")
 axes[1].set_title("B  Annotated lncRNA–neighbor pairs", loc="left", fontweight="bold")
-axes[1].set_xlabel("* Protein collection time unknown")
+axes[1].set_xlabel("* Protein collected at 24 h")
 fig.colorbar(heat, ax=axes[1], label="Log₂ fold change")
 save(fig, "Figure_4_matched_directions_and_lncrna_neighbors")
 

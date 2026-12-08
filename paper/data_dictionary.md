@@ -2,7 +2,7 @@
 
 ## Analysis units
 
-The RNA workbook contains three technical measurements per biological condition, and the proteomics workbook contains four. Each condition has one biological sample. RNA 6 h and 24 h are sampling times after 5 Gy irradiation. Protein sampling time is unknown. The protein comparison is reused for both RNA times within each matched cell line. A375 contributes RNA-only lncRNA results.
+The RNA workbook contains three technical measurements per biological condition, and the proteomics workbook contains four. Each condition has one biological sample. RNA 6 h and 24 h are sampling times after 5 Gy irradiation. Treated protein samples were collected at 24 h after 5 Gy. The same protein comparison is used for RNA 6 h only as a cross-time reference within each cell line. A375 contributes RNA-only lncRNA results.
 
 ## Table 1 — RNA–protein concordance
 
@@ -47,4 +47,12 @@ Table 3 counts four direction patterns per cell line and RNA time point. Table S
 
 ## Table 4 — annotated lncRNA–neighbor comparisons
 
-Each row is one selected pair in a cell-line and RNA time contrast that passed the lncRNA count filter and had a corresponding cell-line proteomics comparison. The pair definitions and annotation source are in [candidate_pairs.csv](candidate_pairs.csv). Control and dose counts refer to the lncRNA, and rank refers to its position within that RNA contrast. The three effect columns correspond to the lncRNA, neighboring mRNA and corresponding protein. Blank protein effects indicate no qualifying estimate and are displayed as NA. The same protein effect may appear for two RNA times because proteomic sampling time was unknown.
+Each row is one selected pair in a cell-line and RNA time contrast that passed the lncRNA count filter and had a corresponding cell-line proteomics comparison. The pair definitions and annotation source are in [candidate_pairs.csv](candidate_pairs.csv). Control and dose counts refer to the lncRNA, and rank refers to its position within that RNA contrast. The three effect columns correspond to the lncRNA, neighboring mRNA and corresponding protein. Blank protein effects indicate no qualifying estimate and are displayed as NA. The same protein effect may appear for two RNA times because the 24 h protein contrast was reused as a cross-time reference for RNA at 6 h.
+
+## Tables 5, 6, S4 and S5 — top-20 evidence screen
+
+Table 5 contains the top 20 candidates for each RNA contrast and search coverage fields. Table S4 records one row per candidate with its PubMed query, hit count, returned IDs count and retained citation count. An empty evidence result may reflect symbol variants, abstract scope, the screening limit or sparse indexing.
+
+Table S5 contains the literature records and their applicable RNA contrasts. The review note and publication title describe the source evidence. Protein effects are joined by Entrez ID and cell line, and comparison status distinguishes matched 24 h, cross-time, A375 RNA-only and missing protein estimates.
+
+Table 6 summarizes the measured 24 h subset. Unique links are distinct lncRNA–protein pairs regardless of reference count. Each lncRNA contributes its RNA log₂ fold change and the median change across its unique linked measured proteins. A sensitivity analysis retains binding or complex-association evidence only. A blank coefficient indicates insufficient points or variation.

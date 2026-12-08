@@ -115,7 +115,7 @@ for line in ("SK-mel-5", "SK-mel-28", "A375"):
         ax.scatter(x, y, s=7, alpha=.25, rasterized=True)
         ax.axhline(0, color=".6", lw=.7)
         ax.axvline(0, color=".6", lw=.7)
-        ax.set(title=f"{line}, RNA {hour} | ρ={rho:.3f}, n={len(pairs):,}",
+        ax.set(title=f"{line}, RNA {hour} / protein 24h | ρ={rho:.3f}, n={len(pairs):,}",
                xlabel="RNA log2 (5 Gy / control)", ylabel="Protein log2 (5 Gy / control)")
 fig.savefig(args.out / "concordance.pdf", dpi=300)
 for name, frames in [("rna_effects", rna_effects), ("protein_effects", protein_effects),
