@@ -42,7 +42,44 @@ rna_qc = pd.DataFrame({"sample": samples, "condition": [x.rsplit("-", 1)[0] for 
                       "counts": counts.sum().to_numpy(), "detected": counts.gt(0).sum().to_numpy(),
                       "zero_fraction": counts.eq(0).mean().to_numpy()})
 rna_qc.to_csv(args.out / "rna_sample_qc.csv", index=False)
-norm.corr().to_csv(args.out / "rna_sample_pearson.csv")
+rna_correlations = norm.corr()
+rna_correlations.to_csv(args.out / "rna_sample_pearson.csv")
+qc_figure, qc_axes = plt.subplots(1, 3, figsize=(15, 5), layout="constrained")
+qc_figure.suptitle("QuantSeq technical QC · control and 6/24 h after 5 Gy")
+qc_axes[0].bar(samples, rna_qc["counts"] / 1e6, color="#236A8D")
+qc_axes[0].set_ylabel("Reported counts (millions)")
+qc_axes[1].bar(samples, rna_qc.detected, color="#236A8D")
+qc_axes[1].set_ylabel("Features with nonzero counts")
+for ax in qc_axes[:2]:
+    ax.tick_params(axis="x", rotation=90, labelsize=6)
+matrix = qc_axes[2].imshow(rna_correlations, cmap="viridis", vmin=0, vmax=1)
+qc_axes[2].set_xticks(range(len(samples)), samples, rotation=90, fontsize=5)
+qc_axes[2].set_yticks(range(len(samples)), samples, fontsize=5)
+qc_figure.colorbar(matrix, ax=qc_axes[2], label="Pearson r")
+qc_figure.savefig(args.out / "rna_qc.pdf")
+plt.close(qc_figure)
+
+# Center each feature across samples before PCA of normalized expression.
+complete = norm.dropna()
+variable = complete.loc[complete.var(axis=1).gt(0)]
+centered = variable.sub(variable.mean(axis=1), axis=0).to_numpy().T
+u, singular, _ = np.linalg.svd(centered, full_matrices=False)
+variance = singular**2 / sum(singular**2)
+scores = pd.DataFrame(u[:, :2] * singular[:2], index=pd.Index(samples, name="sample"),
+                      columns=["PC1", "PC2"])
+conditions = rna_qc.set_index("sample").condition
+scores.join(conditions).to_csv(args.out / "rna_pca_scores.csv")
+pca_figure, pca_axis = plt.subplots(figsize=(8, 5), layout="constrained")
+for condition, labels in conditions.groupby(conditions, sort=False):
+    line, time = condition.rsplit("-", 1)
+    label = f"{line} · control" if time == "C" else f"{line} · 5 Gy, {time[:-1]} h"
+    points = scores.loc[labels.index]
+    pca_axis.scatter(points.PC1, points.PC2, label=label)
+pca_axis.set(xlabel=f"PC1 ({variance[0]:.1%})", ylabel=f"PC2 ({variance[1]:.1%})",
+             title="QuantSeq PCA of technical measurements")
+pca_axis.legend(fontsize=7)
+pca_figure.savefig(args.out / "rna_pca.pdf")
+plt.close(pca_figure)
 
 p = pd.read_csv(args.proteomics_results / "normalized_proteins.csv")
 meta = pd.read_csv(args.proteomics_results / "sample_qc.csv")
@@ -111,11 +148,12 @@ for line in ("SK-mel-5", "SK-mel-28", "A375"):
             other_y = omitted_effects.loc[pairs.entrez_id, omitted]
             ranges.append({"cell_line": line, "rna_time": hour, "omitted_column": omitted,
                            "spearman_rho": stats.spearmanr(x, other_y).statistic})
-        ax = axes.flat[len(summaries) - 1]
+        ax = axes[0 if hour == "24h" else 1, 0 if line == "SK-mel-5" else 1]
         ax.scatter(x, y, s=7, alpha=.25, rasterized=True)
         ax.axhline(0, color=".6", lw=.7)
         ax.axvline(0, color=".6", lw=.7)
-        ax.set(title=f"{line}, RNA {hour} / protein 24h | ρ={rho:.3f}, n={len(pairs):,}",
+        comparison = "24 h matched" if hour == "24h" else "6 h RNA vs 24 h protein"
+        ax.set(title=f"{line} · {comparison}\nρ={rho:.3f}, n={len(pairs):,}",
                xlabel="RNA log2 (5 Gy / control)", ylabel="Protein log2 (5 Gy / control)")
 fig.savefig(args.out / "concordance.pdf", dpi=300)
 for name, frames in [("rna_effects", rna_effects), ("protein_effects", protein_effects),

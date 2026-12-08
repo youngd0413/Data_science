@@ -40,6 +40,8 @@ Each assay condition contains one biological sample measured three times for Qua
 | SK-mel-28 | 6 h | 4,634 | −0.017 | −0.016 |
 | SK-mel-28 | **24 h** | 4,640 | <0.001 in magnitude | 0.012 |
 
+Figure 2 shows the primary 24 h matched comparisons in the top row and the cross-time comparisons in the bottom row.
+
 ![Four scatterplots comparing RNA and protein log2 fold changes in SK-mel-5 and SK-mel-28](paper/Figure_2_RNA_protein_concordance.png)
 
 ### Shared and opposing changes

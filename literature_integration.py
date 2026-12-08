@@ -55,7 +55,7 @@ with pd.ExcelWriter(args.out / "Top20_lncrnas_and_references.xlsx", engine="open
 
 fig, axes = plt.subplots(3, 2, figsize=(10, 15), layout="constrained", sharex=True)
 for ax, (line, time) in zip(axes.flat, (
-    (line, time) for line in ("SK-mel-5", "SK-mel-28", "A375") for time in ("6h", "24h")
+    (line, time) for line in ("SK-mel-5", "SK-mel-28", "A375") for time in ("24h", "6h")
 )):
     subset = top.loc[top.cell_line.eq(line) & top.time.eq(time)].sort_values("rank")
     labels = [f"{row.rank}. {row.symbol}" for row in subset.itertuples()]
@@ -64,7 +64,7 @@ for ax, (line, time) in zip(axes.flat, (
     ax.axvline(0, color=".5", linewidth=.7)
     ax.invert_yaxis()
     ax.tick_params(axis="y", labelsize=7)
-    ax.set_title(f"{line} · RNA {time}")
+    ax.set_title(f"{line} · RNA {time[:-1]} h")
 fig.supxlabel("lncRNA log₂ fold change (5 Gy / control)")
 for ext in ("pdf", "png"):
     fig.savefig(args.out / f"Figure_S1_top20_lncrnas.{ext}", dpi=300)
@@ -114,11 +114,15 @@ for ax, line in zip(axes, ("SK-mel-5", "SK-mel-28")):
                     xytext=(4, 4), textcoords="offset points", fontsize=7)
     if units.empty:
         ax.text(.5, .5, "No qualifying measured edges", ha="center", transform=ax.transAxes)
-    ax.set_title(f"{line} · {len(units)} lncRNAs")
+    ax.set_title(f"{line} · 24 h matched")
+    rho = summary[-1]["spearman_rho_descriptive"]
+    rho_label = f"ρ = {rho:.2f}" if np.isfinite(rho) else "ρ unavailable"
+    ax.text(.04, .96, f"{len(units)} lncRNAs · {rho_label}", transform=ax.transAxes,
+            va="top", fontsize=8)
     ax.margins(.2)
     units.assign(cell_line=line).to_csv(args.out / f"literature_{line}_plot_points.csv", index=False)
 fig.supxlabel("lncRNA log₂ fold change (5 Gy / control)")
-fig.supylabel("Median linked-protein log₂ fold change")
+fig.supylabel("Median linked-protein log₂ fold change at 24 h")
 for ext in ("pdf", "png"):
     fig.savefig(args.out / f"Figure_5_literature_linked_proteins.{ext}", dpi=300)
 pd.DataFrame(summary).to_csv(args.out / "Table_6_literature_concordance_24h.csv", index=False)

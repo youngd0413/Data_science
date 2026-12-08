@@ -94,5 +94,6 @@ matrix = axes[2].imshow(corr, cmap="viridis", vmin=0, vmax=1)
 axes[2].set_xticks(range(len(samples)), samples, rotation=60, fontsize=7)
 axes[2].set_yticks(range(len(samples)), samples, fontsize=7)
 fig.colorbar(matrix, ax=axes[2], label="Pearson r")
+fig.suptitle("Proteomics technical QC · control vs 24 h after 5 Gy")
 for ext in ("pdf", "png"):
     fig.savefig(args.out / f"proteomics_qc.{ext}", dpi=300)
