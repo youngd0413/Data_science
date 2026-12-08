@@ -1,0 +1,25 @@
+# Execution and result review
+
+## Execution status
+
+The complete Bash and Python pipeline was executed on 2026-12-08 in the Codex Cloud workspace with Python 3.12.14. It completed with exit code 0. [Pinned Python dependencies](../requirements.txt)
+
+The inputs were the original Proteins workbook, the original QuantSeq workbook and the HGNC complete-set TSV. Raw research workbooks are retained outside this public repository. [HGNC annotation downloads](https://www.genenames.org/download/archive/)
+
+HGNC TSV SHA-256
+
+```text
+e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526
+```
+
+## Checks completed
+
+| Check | Verified result |
+| --- | --- |
+| Cross-omics concordance | All four regenerated comparison rows agreed with the published concordance table |
+| Matched effects | 18,806 total gene-by-comparison rows, representing 4,634–4,768 matched genes per comparison |
+| lncRNA rankings | All 4,088 regenerated ranking entries agreed with the published Excel sheet |
+| Candidate summary | 18 entries, with three ranked lncRNAs for each of six RNA contrasts |
+| Manuscript and figures | The Word document opened programmatically, all three PNGs passed image integrity checks, and each PDF contained one page |
+
+These checks verify computational reproducibility of the published results. The statistical analysis remains descriptive because there is one biological sample per condition. [Study design and limitations](../README.md#limitations) · [Data dictionary](data_dictionary.md)

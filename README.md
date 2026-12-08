@@ -1,23 +1,44 @@
-# Melanoma response to 5 Gy irradiation
+# Melanoma transcriptome and proteome reanalysis after 5 Gy irradiation
 
-Each condition is represented by one biological sample measured three times for RNA and four times for protein. QuantSeq compares 6 h and 24 h after 5 Gy against control. Proteomics compares 5 Gy against control at an unknown collection time. Each RNA time point is compared separately against the same protein contrast for the corresponding cell line. A375 is RNA-only.
+**Status. Completed and reproduced end to end on 2026-12-08.** The Bash and Python workflow ran with both original Excel workbooks and the HGNC annotation table. The rerun reproduced the published concordance results and all 4,088 lncRNA ranking entries. [Execution and result review](paper/result_review.md)
 
-## Study workflow
+Across four RNA–protein comparisons, **4,634–4,768 genes** passed the matching and measurement criteria per comparison. The strongest observed rank correlation was weak (**Spearman ρ = 0.140** for SK-mel-5 RNA at 24 h). The RNA analysis ranked **1,010 distinct lncRNAs** across six contrasts and highlighted **PINCR**, **MRPS30-DT** and **DDX11-AS1** in multiple contrasts.
 
-1. **Quantify RNA–protein concordance.** Compare the 5 Gy response across genes measured in both assays, separately for RNA at 6 h and 24 h in SK-mel-5 and SK-mel-28. The strongest observed rank association was weak (SK-mel-5 at 24 h, Spearman ρ = 0.140). [Concordance results](results/concordance.csv)
-2. **Prioritize lncRNAs from the RNA response.** Use the RNA effects from stage 1, including transcripts outside the matched RNA–protein gene set. Apply HGNC lncRNA annotation and a count filter, then rank absolute log2 fold changes within each cell line and time point. This RNA-only analysis also includes A375. [Candidate rankings](results/lncRNA_5Gy_rankings.xlsx)
+[English manuscript (Word)](paper/Manuscript.docx) · [Manuscript text](paper/manuscript.md) · [Figures and supplementary tables](paper/) · [lncRNA rankings (Excel)](results/lncRNA_5Gy_rankings.xlsx)
 
-The first analysis establishes the extent of agreement among shared features. The second extends the analysis to non-coding transcripts using their own RNA measurements. The results are descriptive because each condition has one biological sample.
+## Study design
 
-## Paper materials
+| Cell line | QuantSeq | Proteomics |
+| --- | --- | --- |
+| SK-mel-5 | Control, 6 h after 5 Gy, 24 h after 5 Gy | Control and 5 Gy |
+| SK-mel-28 | Control, 6 h after 5 Gy, 24 h after 5 Gy | Control and 5 Gy |
+| A375 | Control, 6 h after 5 Gy, 24 h after 5 Gy | — |
 
-- [Editable English manuscript](paper/Manuscript.docx) and [Markdown source](paper/manuscript.md) include an abstract, methods, results, discussion and figure and table legends.
-- [Figure 1 — technical QC](paper/Figure_1_technical_QC.pdf), [Figure 2 — RNA–protein concordance](paper/Figure_2_RNA_protein_concordance.pdf) and [Figure 3 — lncRNA candidates](paper/Figure_3_lncRNA_candidates.pdf) are available as PDF and 300 DPI PNG.
-- [Main and supplementary tables](paper/) and the [data dictionary](paper/data_dictionary.md) document the reported values and analysis units.
+Each assay condition contains one biological sample measured three times for QuantSeq or four times for proteomics. The protein collection time is unknown, so both RNA time points are compared separately against the same protein contrast within each cell line.
 
-## Run the full pipeline
+## Pipeline
 
-Install the Python requirements and supply the two original workbooks and the HGNC table. Use a separate output directory for a rerun.
+1. Read the original workbooks and check RNA count integrity, protein abundance completeness and technical measurement agreement.
+2. Summarize technical measurements within each condition and calculate log₂ fold changes for 5 Gy versus control.
+3. Match unique Entrez Gene IDs across RNA and high-confidence protein records. Apply RNA count and protein detection filters before calculating Pearson and Spearman correlations.
+4. Check correlation sensitivity using RNA effects from pooled counts per million and by omitting one protein measurement at a time.
+5. Use the RNA effects across all three cell lines for lncRNA ranking. Join HGNC annotations, apply the RNA count filter and rank absolute log₂ fold changes by cell line and time point.
+6. Export derived analysis data, QC tables, PDF and 300 DPI PNG figures, and an English Word manuscript rendered from [the manuscript source](paper/manuscript.md).
+
+## Main results
+
+| Cell line | RNA time | Matched genes | Pearson r | Spearman ρ |
+| --- | ---: | ---: | ---: | ---: |
+| SK-mel-5 | 6 h | 4,764 | 0.067 | 0.074 |
+| SK-mel-5 | 24 h | 4,768 | 0.122 | 0.140 |
+| SK-mel-28 | 6 h | 4,634 | −0.017 | −0.016 |
+| SK-mel-28 | 24 h | 4,640 | <0.001 in magnitude | 0.012 |
+
+![Four scatterplots comparing RNA and protein log2 fold changes in SK-mel-5 and SK-mel-28](paper/Figure_2_RNA_protein_concordance.png)
+
+## Run
+
+Use Bash, Python 3.12, the two original Excel workbooks and an HGNC complete-set TSV. Run from the repository root. The [execution review](paper/result_review.md) records the checks performed on the published run.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -25,38 +46,19 @@ curl -fLsS https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgn
 ./run_pipeline.sh /path/to/proteomics.xlsx /path/to/QuantSeq.xlsx hgnc.tsv run_output
 ```
 
-The pipeline generates processed QC, per-feature effects, RNA–protein concordance, lncRNA rankings and paper materials. The Word document is rendered from the manuscript source, which describes the supplied study and its published results. Scripts for the individual analysis stages are documented below.
-
-## Reproduce stage 1 — RNA–protein concordance
-
-With Python 3.12 and the two original workbooks:
-
-```sh
-python -m pip install -r requirements.txt
-python proteomics.py /path/to/proteomics.xlsx work_protein
-python reanalyze.py /path/to/QuantSeq.xlsx work_protein results
-```
-
-The first command extracts the processed proteomics matrix and QC. Any vendor p-values it extracts are archival. The reanalysis uses measurement columns to estimate effect sizes. It does not use vendor significance calls or treat technical measurements as independent biological observations.
+The HGNC URL serves the current annotation table. For an exact annotation match, use the HGNC snapshot whose checksum is recorded in the [execution review](paper/result_review.md). The original research workbooks are held outside the public repository and are required for a full rerun.
 
 ## Outputs
 
-- `results/concordance.csv` and `results/concordance.pdf` report cross-gene Pearson and Spearman coefficients and their scatterplots.
-- `results/omit_one_protein_measurement.csv` tracks leave-one-out sensitivity on the same gene set. It does not estimate biological uncertainty.
-- `results/rna_effects.csv.gz`, `results/protein_effects.csv.gz` and `results/matched_effects.csv.gz` report effect sizes and supporting detection counts.
-- `results/protein_qc/` and the RNA QC files summarize processed sample quality. RNA QC illustrations are carried forward from the same input workbook.
-- `manuscript_notes.md` contains English manuscript text.
+| Material | Location |
+| --- | --- |
+| Editable English manuscript and legends | [Word](paper/Manuscript.docx) · [Markdown](paper/manuscript.md) |
+| Publication figures | [Technical QC](paper/Figure_1_technical_QC.pdf) · [RNA–protein concordance](paper/Figure_2_RNA_protein_concordance.pdf) · [Top lncRNAs](paper/Figure_3_lncRNA_candidates.pdf) |
+| Main tables | [Concordance](paper/Table_1_RNA_protein_concordance.csv) · [Top lncRNAs](paper/Table_2_top_lncRNA_candidates.csv) |
+| Supplementary data | [All ranked lncRNAs (CSV)](paper/Table_S1_all_ranked_lncRNAs.csv) · [Matched RNA–protein effects (CSV.GZ)](paper/Table_S2_matched_RNA_protein_effects.csv.gz) |
+| Processed technical QC and effect sizes | [Analysis results](results/) |
+| Output fields and interpretation | [Data dictionary](paper/data_dictionary.md) |
 
-Raw workbook files are external inputs. The output package does not include the source Excel files.
+## Limitations
 
-## Reproduce stage 2 — lncRNA candidate ranking
-
-After stage 1 generates `results/rna_effects.csv.gz`, run the ranking below. The published [rankings workbook](results/lncRNA_5Gy_rankings.xlsx) lists candidates by cell line and time. The script joins unique Entrez IDs to the HGNC long non-coding RNA class and ranks absolute observed log2 fold changes. In at least one arm, an entry must have at least 30 total reads and at least five reads in two technical measurements. These rankings describe observed changes under the experimental conditions.
-
-```sh
-curl -fLsS https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt -o hgnc.tsv
-python rank_lncrna.py /path/to/QuantSeq.xlsx results/rna_effects.csv.gz hgnc.tsv results/lncRNA_5Gy_rankings.xlsx
-```
-
-Use the HGNC archive corresponding to the release used for this workbook when reproducing its exact annotation. The archived input table's SHA-256 is recorded below.
-e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526
+Technical measurements characterize within-sample variability. With one biological sample per condition, biological differential expression and population-level concordance significance cannot be assessed. The correlations and rankings describe the observed samples. The unknown protein collection time prevents time-matched cross-omics interpretation, and the lncRNA rankings do not establish regulation of the protein response. Read-level RNA and instrument-level mass spectrometry QC require additional source data.
