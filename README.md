@@ -1,8 +1,15 @@
 # Melanoma response to 5 Gy irradiation
 
-This technical-replicate reanalysis supersedes the earlier exploratory report. Each condition is represented by one biological sample measured three times for RNA and four times for protein. QuantSeq compares 6 h and 24 h after 5 Gy against control. Proteomics compares 5 Gy against control at an unknown collection time. Each RNA time point is compared separately against the same protein contrast for the corresponding cell line. A375 is RNA-only.
+Each condition is represented by one biological sample measured three times for RNA and four times for protein. QuantSeq compares 6 h and 24 h after 5 Gy against control. Proteomics compares 5 Gy against control at an unknown collection time. Each RNA time point is compared separately against the same protein contrast for the corresponding cell line. A375 is RNA-only.
 
-## Reproduce
+## Study workflow
+
+1. **Quantify RNA–protein concordance.** Compare the 5 Gy response across genes measured in both assays, separately for RNA at 6 h and 24 h in SK-mel-5 and SK-mel-28. The strongest observed rank association was weak (SK-mel-5 at 24 h, Spearman ρ = 0.140). [Concordance results](results/concordance.csv)
+2. **Prioritize lncRNAs from the RNA response.** Use the RNA effects from stage 1, including transcripts outside the matched RNA–protein gene set. Apply HGNC lncRNA annotation and a count filter, then rank absolute log2 fold changes within each cell line and time point. This RNA-only analysis also includes A375. [Candidate rankings](results/lncRNA_5Gy_rankings.xlsx)
+
+The first analysis establishes the extent of agreement among shared features. The second extends the analysis to non-coding transcripts using their own RNA measurements. The results are descriptive because each condition has one biological sample.
+
+## Reproduce stage 1 — RNA–protein concordance
 
 With Python 3.12 and the two original workbooks:
 
@@ -24,9 +31,9 @@ The first command extracts the processed proteomics matrix and QC. Any vendor p-
 
 Raw workbook files are external inputs. The output package does not include the source Excel files.
 
-## lncRNA candidate ranking
+## Reproduce stage 2 — lncRNA candidate ranking
 
-The published [rankings workbook](results/lncRNA_5Gy_rankings.xlsx) lists candidates by cell line and time. The script joins unique Entrez IDs to the HGNC long non-coding RNA class and ranks absolute observed log2 fold changes. In at least one arm, an entry must have at least 30 total reads and at least five reads in two technical measurements. These rankings describe observed changes under the experimental conditions.
+After stage 1 generates `results/rna_effects.csv.gz`, run the ranking below. The published [rankings workbook](results/lncRNA_5Gy_rankings.xlsx) lists candidates by cell line and time. The script joins unique Entrez IDs to the HGNC long non-coding RNA class and ranks absolute observed log2 fold changes. In at least one arm, an entry must have at least 30 total reads and at least five reads in two technical measurements. These rankings describe observed changes under the experimental conditions.
 
 ```sh
 curl -fLsS https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt -o hgnc.tsv
